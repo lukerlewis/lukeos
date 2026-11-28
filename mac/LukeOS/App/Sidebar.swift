@@ -14,7 +14,8 @@ struct Sidebar: View {
 
     var body: some View {
         @Bindable var app = app
-        List(selection: Binding<Route?>(get: { app.route }, set: { if let r = $0 { app.go(r) } })) {
+        // No system selection: the open page gets a quiet grey row with dark text, as on the website.
+        List {
             Section {
                 ForEach(Route.main, id: \.self) { r in row(r) }
                 DisclosureGroup(isExpanded: $app.moreOpen) {
@@ -44,7 +45,7 @@ struct Sidebar: View {
                             Text("\(n)").font(.geist(.meta)).foregroundStyle(Color.mutedText).monospacedDigit()
                         }
                     }
-                    .tag(Route.project(p.id))
+                    .navRow(selected: app.route == .project(p.id)) { app.go(.project(p.id)) }
                     .contextMenu { projectMenu(p) }
                 }
             } header: {
@@ -132,7 +133,7 @@ struct Sidebar: View {
                 Text(clock).font(.geist(.meta)).foregroundStyle(Color.mutedText).monospacedDigit()
             }
         }
-        .tag(r)
+        .navRow(selected: app.route == r) { app.go(r) }
         .contextMenu {
             Button("Open", systemImage: "arrow.up.right.square") { app.go(r) }
             Button("Copy Link", systemImage: "link") { Pasteboard.copy(LukeAPI.shared.fileURL(r.webPath).absoluteString) }
@@ -159,6 +160,22 @@ struct Sidebar: View {
         AskClaudeButton(kind: "project", id: p.id, title: p.name)
         Divider()
         Button("Delete…", systemImage: "trash", role: .destructive) { deleting = p }
+    }
+}
+
+private extension View {
+    /// A sidebar row: the whole row clicks, and the open page sits on a soft grey with ink text.
+    func navRow(selected: Bool, action: @escaping () -> Void) -> some View {
+        self.foregroundStyle(selected ? Color.ink : Color.subtleText)
+            .font(.geist(.control, medium: selected))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(.rect)
+            .onTapGesture(perform: action)
+            .listRowBackground(
+                RoundedRectangle(cornerRadius: Radius.tile)
+                    .fill(selected ? Color.primary.opacity(0.08) : .clear)
+                    .padding(.horizontal, Space.s)
+            )
     }
 }
 
