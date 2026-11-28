@@ -76,6 +76,16 @@ final class AudioPlayer {
         load(list[start], autoplay: true)
     }
 
+    /// Loads a list without starting it (the screenshot tour shows the player bar silently).
+    func cue(_ list: [Episode], startAt start: Int = 0) {
+        guard list.indices.contains(start) else { return }
+        queue = list
+        index = start
+        duration = list[start].durationSeconds ?? 0
+        position = min(list[start].positionSeconds ?? 0, duration)
+        loadArtwork(list[start])
+    }
+
     func playNext(_ ep: Episode) {
         guard current != nil else { play([ep]); return }
         queue.removeAll { $0.id == ep.id && $0.id != current?.id }
