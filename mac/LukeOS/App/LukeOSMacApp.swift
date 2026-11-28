@@ -98,7 +98,7 @@ struct LukeCommands: Commands {
             Divider()
         }
 
-        CommandMenu("Go") {
+        SwiftUI.CommandMenu("Go") {
             Button("Search…") { app.showSearch = true }.keyboardShortcut("k")
             Button("Back") { if !app.path.isEmpty { app.path.removeLast() } }
                 .keyboardShortcut("[")
@@ -122,7 +122,7 @@ struct LukeCommands: Commands {
             Button("Trash") { app.go(.trash) }
         }
 
-        CommandMenu("Focus") {
+        SwiftUI.CommandMenu("Focus") {
             let timer = FocusTimer.shared
             Button(timer.isRunning ? "Pause" : "Start") { timer.toggle() }
                 .keyboardShortcut("f", modifiers: [.command, .shift])
@@ -131,7 +131,7 @@ struct LukeCommands: Commands {
             Button("Stats") { app.go(.focus); FocusTimer.shared.showStats = true }
         }
 
-        CommandMenu("Music") {
+        SwiftUI.CommandMenu("Music") {
             let player = AudioPlayer.shared
             Button(player.isPlaying ? "Pause" : "Play") { player.toggle() }
                 .keyboardShortcut("p", modifiers: [.command, .option])
@@ -147,7 +147,7 @@ struct LukeCommands: Commands {
             Button("Skip Back 15 Seconds") { player.skip(-15) }.disabled(player.current == nil)
         }
 
-        CommandMenu("Claude") {
+        SwiftUI.CommandMenu("Claude") {
             let claude = ClaudeSession.shared
             Button("Ask Claude…") { claude.focusComposer() }
                 .keyboardShortcut("j", modifiers: [.command, .shift])

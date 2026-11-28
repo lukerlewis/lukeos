@@ -296,14 +296,14 @@ struct BoardView: View {
         HStack(alignment: .top, spacing: Space.m) {
             ForEach(columns, id: \.id) { column in
                 let here = store.sorted(tasks.filter { (byStatus ? $0.status.rawValue : $0.bucket.rawValue) == column.id })
-                BoardColumn(title: column.title, tasks: here, byStatus: byStatus, columnId: column.id,
+                BoardColumnView(title: column.title, tasks: here, byStatus: byStatus, columnId: column.id,
                             newTask: newTask.merging([byStatus ? "status" : "bucket": .string(column.id)]) { $1 })
             }
         }
     }
 }
 
-private struct BoardColumn: View {
+private struct BoardColumnView: View {
     var title: String
     var tasks: [LukeTask]
     var byStatus: Bool
