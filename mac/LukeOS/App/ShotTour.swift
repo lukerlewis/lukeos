@@ -27,6 +27,7 @@ enum ShotTour {
     private static let documentId = "93e1e741-f28f-4cf3-840e-362a0c87314b"
     private static let projectId = "12ac250b-2a67-434d-a1c3-73eaca86549a"
     private static let inspirationId = "fa3d0929-d7aa-42a6-9660-4ab77e9dec5a"
+    private static let packageId = "a03841a3-f51f-4fe5-9636-6ab81e7c31ae"
 
     @MainActor private static var mainWindow: NSWindow? {
         NSApp.windows.first { $0.identifier?.rawValue.contains("main") == true } ?? NSApp.windows.first { $0.contentView != nil && $0.isVisible }
@@ -108,6 +109,12 @@ enum ShotTour {
             await shot("documents") { app.go(.documents) }
             await shot("document") { app.paths[.documents] = [.document(documentId)] }
             app.paths[.documents] = []
+            await shot("content-packages") { UserDefaults.standard.set("Packages", forKey: "contentTab"); app.go(.content) }
+            await shot("content-ideas") { UserDefaults.standard.set("Ideas", forKey: "contentTab") }
+            await shot("content-radar") { UserDefaults.standard.set("Radar", forKey: "contentTab") }
+            UserDefaults.standard.set("Packages", forKey: "contentTab")
+            await shot("package") { app.paths[.content] = [.package(packageId)] }
+            app.paths[.content] = []
             await shot("whiteboard", wait: 3) { app.go(.whiteboard) }
             await shot("health") { app.go(.health) }
             await shot("health-day") { app.paths[.health] = [.healthDay(HealthModel.shared.today)] }

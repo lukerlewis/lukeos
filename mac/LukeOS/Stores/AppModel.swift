@@ -4,13 +4,13 @@ import SwiftUI
 
 /// The pages in the sidebar, in the same order and groups as the website on a computer.
 enum Route: Hashable {
-    case dashboard, focus, music, notes, documents, whiteboard
+    case dashboard, focus, music, notes, documents, content, whiteboard
     case health, x, inspiration, archive, portfolio, agents, messages, allTasks
     case projects
     case project(String)
     case trash
 
-    static let main: [Route] = [.dashboard, .focus, .music, .notes, .documents, .whiteboard]
+    static let main: [Route] = [.dashboard, .focus, .music, .notes, .documents, .content, .whiteboard]
     static let more: [Route] = [.health, .x, .inspiration, .archive, .portfolio, .agents, .messages, .allTasks]
 
     var label: String {
@@ -20,6 +20,7 @@ enum Route: Hashable {
         case .music: "Music"
         case .notes: "Notes"
         case .documents: "Documents"
+        case .content: "Content"
         case .whiteboard: "Whiteboard"
         case .health: "Health"
         case .x: "X feed"
@@ -42,6 +43,7 @@ enum Route: Hashable {
         case .music: "music.note"
         case .notes: "square.and.pencil"
         case .documents: "doc.text"
+        case .content: "film.stack"
         case .whiteboard: "square.on.circle"
         case .health: "heart"
         case .x: "at"
@@ -65,6 +67,7 @@ enum Route: Hashable {
         case .music: "/listen"
         case .notes: "/notes"
         case .documents: "/documents"
+        case .content: "/content"
         case .whiteboard: "/whiteboard"
         case .health: "/health"
         case .x: "/x"
@@ -86,6 +89,7 @@ enum Dest: Hashable {
     case note(String)
     case folder(Folder)
     case document(String)
+    case package(String)
     case inspiration(String)
     case playlist(Playlist)
     case healthDay(String)
@@ -172,6 +176,7 @@ final class AppModel {
         case "task": editingTask = TaskStore.shared.task(id) ?? LukeTask(id: id, title: "")
         case "note": route = .notes; paths[.notes] = [.note(id)]
         case "document": route = .documents; paths[.documents] = [.document(id)]
+        case "package": route = .content; paths[.content] = [.package(id)]
         case "project": go(.project(id))
         case "inspiration": go(.inspiration); paths[.inspiration] = [.inspiration(id)]
         case "entry": go(.archive); WebPages.shared.open("/archive/\(id)", in: .archive)
@@ -196,6 +201,7 @@ final class AppModel {
         switch first {
         case "notes": if let id { open(type: "note", id: id) } else { go(.notes) }
         case "documents": if let id { open(type: "document", id: id) } else { go(.documents) }
+        case "content": if let id { open(type: "package", id: id) } else { go(.content) }
         case "projects": if let id { go(.project(id)) } else { go(.projects) }
         case "inspiration": if let id { open(type: "inspiration", id: id) } else { go(.inspiration) }
         case "messages": go(.messages)
