@@ -5,8 +5,10 @@ cd "$(dirname "$0")"
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:$PATH"
 
 xcodegen generate --quiet
+# -skipPackagePluginValidation: SwiftTerm (the terminal in the Claude panel) has a build step Xcode would otherwise stop to ask about.
 xcodebuild -project LukeOS.xcodeproj -scheme LukeOS -configuration Release \
-  -derivedDataPath build -destination 'platform=macOS' -allowProvisioningUpdates -quiet build
+  -derivedDataPath build -destination 'platform=macOS' -allowProvisioningUpdates \
+  -skipPackagePluginValidation -quiet build
 
 app="build/Build/Products/Release/LukeOS.app"
 # Quit the running app, and keep the old web-wrapper app aside the first time.

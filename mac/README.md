@@ -28,6 +28,8 @@ before running anything outside LukeOS.
 cd mac && xcodegen generate && open LukeOS.xcodeproj
 ```
 
+From the command line, `xcodebuild` needs `-skipPackagePluginValidation` (SwiftTerm has a build step Xcode asks about the first time).
+
 - `-demo` runs on the bundled sample data with no network (the "LukeOS Demo" scheme).
 - `-demo -shots <folder>` walks every page in light and dark and saves a picture of each. It pictures the window from the window server (so Liquid Glass shows); with the screen locked it draws the window's layers itself instead, without the glass blur. `-shotsOnly <word>` keeps only the pages whose name has that word.
 - `-demo -claudeLive` uses the real `claude` command line tool on the demo data, to check the Claude panel without signing in to LukeOS.

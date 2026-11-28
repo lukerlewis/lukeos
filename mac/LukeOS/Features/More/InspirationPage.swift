@@ -85,7 +85,7 @@ final class InspirationModel {
     }
 
     /// A big picture as a JPEG no longer than 2400 px on its long side.
-    static func shrunk(_ data: Data, to side: CGFloat = 2400) -> Data? {
+    nonisolated static func shrunk(_ data: Data, to side: CGFloat = 2400) -> Data? {
         guard let rep = NSBitmapImageRep(data: data) else { return nil }
         let w = CGFloat(rep.pixelsWide), h = CGFloat(rep.pixelsHigh)
         let scale = min(1, side / max(w, h, 1))
@@ -102,7 +102,7 @@ final class InspirationModel {
     }
 
     /// Reads files from disk for uploading.
-    static func files(at urls: [URL]) -> [(data: Data, name: String, type: String)] {
+    nonisolated static func files(at urls: [URL]) -> [(data: Data, name: String, type: String)] {
         urls.compactMap { url in
             guard url.isFileURL, let data = try? Data(contentsOf: url) else { return nil }
             let type = UTType(filenameExtension: url.pathExtension)?.preferredMIMEType ?? "application/octet-stream"
