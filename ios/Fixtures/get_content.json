@@ -1,0 +1,232 @@
+{
+ "now": 1795899486248,
+ "packages": [
+  {
+   "id": "a03841a3-f51f-4fe5-9636-6ab81e7c31ae",
+   "title": "I gave Claude every button in my app",
+   "stage": "saved",
+   "source": "From Luke's work",
+   "why": "His strongest proof, and very visual.",
+   "thumbnail": {
+    "text": "90 buttons.\nOne agent.",
+    "tone": "dark"
+   },
+   "progress": {
+    "packaging": true,
+    "draft": true,
+    "formats": true,
+    "next": "Mark ready"
+   },
+   "isNew": false,
+   "waiting": 2,
+   "madeBy": {
+    "kind": "user",
+    "name": null,
+    "routine": null
+   },
+   "createdAt": "2026-11-28T20:46:14.032Z",
+   "updatedAt": "2026-11-28T20:51:35.385Z"
+  }
+ ],
+ "ideas": [
+  {
+   "id": "8da8c318-2896-41e0-97f5-b4484f43c97b",
+   "title": "Every AI app looks the same. Here's how to make yours not.",
+   "stage": "idea",
+   "source": "From Radar",
+   "why": "The flood of look-alike AI apps.",
+   "thumbnail": {
+    "text": "Taste >\ntools",
+    "tone": "dark"
+   },
+   "progress": {
+    "packaging": true,
+    "draft": false,
+    "formats": false,
+    "next": "Start a draft"
+   },
+   "isNew": false,
+   "waiting": 0,
+   "madeBy": {
+    "kind": "agent",
+    "name": "Claude",
+    "routine": null
+   },
+   "createdAt": "2026-11-28T20:51:35.477Z",
+   "updatedAt": "2026-11-28T20:51:35.477Z"
+  },
+  {
+   "id": "17224748-6a03-4df7-97a8-d6906bb295e5",
+   "title": "5 prompts I use in every design review",
+   "stage": "idea",
+   "source": "From audience questions",
+   "why": "“How do you use AI day to day?” keeps coming up.",
+   "thumbnail": {
+    "text": "5 prompts",
+    "tone": "light"
+   },
+   "progress": {
+    "packaging": true,
+    "draft": false,
+    "formats": false,
+    "next": "Start a draft"
+   },
+   "isNew": false,
+   "waiting": 0,
+   "madeBy": {
+    "kind": "agent",
+    "name": "Claude",
+    "routine": null
+   },
+   "createdAt": "2026-11-28T20:51:35.462Z",
+   "updatedAt": "2026-11-28T20:51:35.462Z"
+  },
+  {
+   "id": "017d55a1-586b-48a1-9ac1-6118670f961d",
+   "title": "Your mockup only shows the happy screen",
+   "stage": "idea",
+   "source": "From Luke's notes",
+   "why": "A lesson he wrote down last week.",
+   "thumbnail": {
+    "text": "Empty.\nLoading.\nError.",
+    "tone": "mid"
+   },
+   "progress": {
+    "packaging": true,
+    "draft": false,
+    "formats": false,
+    "next": "Start a draft"
+   },
+   "isNew": false,
+   "waiting": 0,
+   "madeBy": {
+    "kind": "agent",
+    "name": "Claude",
+    "routine": null
+   },
+   "createdAt": "2026-11-28T20:51:35.449Z",
+   "updatedAt": "2026-11-28T20:51:35.449Z"
+  },
+  {
+   "id": "5bd18310-9a6c-4854-9343-f6d46a171517",
+   "title": "Fresh one",
+   "stage": "idea",
+   "source": null,
+   "why": null,
+   "thumbnail": null,
+   "progress": {
+    "packaging": false,
+    "draft": false,
+    "formats": false,
+    "next": "Package it"
+   },
+   "isNew": false,
+   "waiting": 0,
+   "madeBy": {
+    "kind": "agent",
+    "name": "Claude",
+    "routine": null
+   },
+   "createdAt": "2026-11-28T20:46:14.032Z",
+   "updatedAt": "2026-11-28T20:46:14.032Z"
+  }
+ ],
+ "radar": [
+  {
+   "id": "f5b30881-28e6-4553-9302-caf94f39c3d2",
+   "category": "AI tools",
+   "headline": "Figma's new AI turns a rough sketch into a clickable prototype",
+   "summary": "Figma released a feature that takes a rough wireframe, even a photo of a paper sketch, and builds a clickable prototype from your library.\n\nEarly testers say it saves hours on first drafts, but results look alike unless you push past the first version.",
+   "why": "It moves a designer's value from making the first draft to judging and fixing it.",
+   "links": [
+    {
+     "url": "https://www.figma.com/blog/",
+     "site": "figma.com",
+     "title": "Figma's announcement"
+    }
+   ],
+   "storyAt": "2026-11-28T20:51:35.494Z",
+   "packageId": null,
+   "madeBy": {
+    "kind": "agent",
+    "name": "Claude",
+    "routine": null
+   }
+  },
+  {
+   "id": "ef872392-be07-4a20-8180-584270e0452b",
+   "category": "Platforms",
+   "headline": "Apple asks app makers to design for talking, not just tapping",
+   "summary": "Apple updated its guidelines with a section on voice. Apps should let people do their main tasks by speaking.\n\nThere are new patterns for confirming actions out loud.",
+   "why": "Flows now need a version with no screen at all.",
+   "links": [
+    {
+     "url": "https://developer.apple.com/design/",
+     "site": "developer.apple.com",
+     "title": "Human Interface Guidelines"
+    }
+   ],
+   "storyAt": "2026-11-28T20:51:35.494Z",
+   "packageId": null,
+   "madeBy": {
+    "kind": "agent",
+    "name": "Claude",
+    "routine": null
+   }
+  },
+  {
+   "id": "6727a64e-bf33-4a52-a68b-6ba360fd76fe",
+   "category": "Industry",
+   "headline": "Most designers now use AI every week. Few trust what it makes.",
+   "summary": "A survey of about 3,000 designers found 7 in 10 use an AI tool weekly.\n\nOnly 1 in 5 would ship AI work without heavy edits.",
+   "why": "The skill that stands out is checking and fixing AI work quickly.",
+   "links": [],
+   "storyAt": "2026-11-28T20:51:35.494Z",
+   "packageId": null,
+   "madeBy": {
+    "kind": "agent",
+    "name": "Claude",
+    "routine": null
+   }
+  },
+  {
+   "id": "0504fc29-effe-4ca3-8b4e-37639657ef36",
+   "category": "Craft",
+   "headline": "New EU accessibility rules take effect next year",
+   "summary": "New rules apply across the EU next year.\n\nAn audit found most popular apps would fail at least one today.",
+   "why": "Designers who know the rules will be the ones teams lean on.",
+   "links": [],
+   "storyAt": "2026-11-28T20:51:35.494Z",
+   "packageId": null,
+   "madeBy": {
+    "kind": "agent",
+    "name": "Claude",
+    "routine": null
+   }
+  }
+ ],
+ "asks": [
+  {
+   "id": "e8fcfb91-1df7-4ce2-9ed7-545883a97ded",
+   "packageId": "a03841a3-f51f-4fe5-9636-6ab81e7c31ae",
+   "about": "format",
+   "target": "short",
+   "text": "Write it from the draft",
+   "status": "open",
+   "reply": "Wrote the Short as a 45 second script from the draft.",
+   "createdAt": "2026-11-28T20:51:35.401Z",
+   "doneAt": "2026-11-28T20:51:42.212Z"
+  },
+  {
+   "id": "b196cebd-1cc5-45a2-a150-8c618a58d000",
+   "packageId": "a03841a3-f51f-4fe5-9636-6ab81e7c31ae",
+   "about": "titles",
+   "target": null,
+   "text": "more curiosity, fewer colons",
+   "status": "open",
+   "reply": null,
+   "createdAt": "2026-11-28T20:51:35.422Z",
+   "doneAt": null
+  }
+ ]
+}

@@ -1,9 +1,10 @@
 import SwiftUI
 
 enum MoreRoute: Hashable {
-    case messages, search, tasks, documents, inspiration, health, focus, screenTime, dictation, trash, settings
+    case messages, search, tasks, documents, content, inspiration, health, focus, screenTime, dictation, trash, settings
     case project(String)
     case document(String)
+    case package(String)
     case note(String)
     case inspirationItem(String)
     case web(path: String, title: String)
@@ -12,7 +13,7 @@ enum MoreRoute: Hashable {
     case workout(HealthWorkoutRef)
 }
 
-/// More: Messages, Search, All tasks, Documents, Inspiration, Health, Focus, Screen Time, Dictation, Trash, Settings,
+/// More: Messages, Search, All tasks, Documents, Content, Inspiration, Health, Focus, Screen Time, Dictation, Trash, Settings,
 /// then Projects,
 /// then the parts that live on the web.
 struct MoreScreen: View {
@@ -32,6 +33,7 @@ struct MoreScreen: View {
                     row("Search", "magnifyingglass", .search)
                     row("All tasks", "checklist", .tasks)
                     row("Documents", "doc.text", .documents, count: home.newFromClaude)
+                    row("Content", "film.stack", .content)
                     row("Inspiration", "lightbulb", .inspiration)
                     row("Health", "heart.text.square", .health)
                     row(focus.isRunning ? "Focus · \(focus.tabText)" : "Focus", "timer", .focus)
@@ -94,6 +96,7 @@ struct MoreScreen: View {
         case .search: SearchScreen()
         case .tasks: AllTasksScreen()
         case .documents: DocumentsScreen()
+        case .content: ContentScreen()
         case .inspiration: InspirationScreen()
         case .dictation: DictationScreen()
         case .health: HealthScreen()
@@ -103,6 +106,7 @@ struct MoreScreen: View {
         case .settings: SettingsScreen()
         case .project(let id): ProjectScreen(projectId: id)
         case .document(let id): DocumentScreen(documentId: id)
+        case .package(let id): PackageScreen(packageId: id)
         case .note(let id): NoteScreen(noteId: id)
         case .inspirationItem(let id): InspirationDetail(itemId: id)
         case .web(let p, let t): WebScreen(path: p, title: t)
@@ -136,6 +140,9 @@ struct MoreScreen: View {
         case "messages": path.append(MoreRoute.messages)
         case "documents": path.append(id.map(MoreRoute.document) ?? .documents)
         case "projects": path.append(id.map(MoreRoute.project) ?? .tasks)
+        case "content":
+            path.append(MoreRoute.content)
+            if let id { path.append(MoreRoute.package(id)) }
         case "inspiration": path.append(id.map(MoreRoute.inspirationItem) ?? .inspiration)
         case "search": path.append(MoreRoute.search)
         case "health":

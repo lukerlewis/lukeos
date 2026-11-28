@@ -311,5 +311,17 @@
   "file": "get_x_feed.json",
   "op": "get_x_feed",
   "input": {}
+ },
+ {
+  "file": "get_content.json",
+  "op": "get_content",
+  "input": {}
+ },
+ {
+  "file": "get_package.json",
+  "op": "get_package",
+  "input": {
+   "id": "a03841a3-f51f-4fe5-9636-6ab81e7c31ae"
+  }
  }
 ]
