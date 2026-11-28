@@ -13,7 +13,7 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     // The Mac app has its own packages and setup.
-    "desktop/**",
+    "mac/**",
   ]),
 ]);
 
