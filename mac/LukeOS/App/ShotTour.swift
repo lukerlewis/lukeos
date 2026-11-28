@@ -147,6 +147,17 @@ enum ShotTour {
                 ClaudeSession.shared.mode = .chat
                 if ClaudeSession.shared.items.isEmpty { ClaudeSession.shared.send("What should I do first today?") }
             }
+            if ProcessInfo.processInfo.arguments.contains("-claudeLive") {
+                // The real command line tool: signed out, this shows the sign-in card.
+                await shot("claude-live", wait: 14) {
+                    ClaudeSession.shared.newChat()
+                    ClaudeSession.shared.send("What should I do first today?")
+                }
+                print("claude live: needsLogin \(ClaudeSession.shared.needsLogin) cliMissing \(ClaudeSession.shared.cliMissing) working \(ClaudeSession.shared.isWorking) model \(ClaudeSession.shared.model ?? "-") items \(ClaudeSession.shared.items.map { "\($0.kind):\($0.text.prefix(60))" })")
+                await shot("claude-terminal", wait: 8) { ClaudeSession.shared.mode = .terminal }
+                ClaudeSession.shared.mode = .chat
+                ClaudeSession.shared.newChat()
+            }
             app.claudeOpen = false
             await wait(0.6)
             if only == nil || "settings".contains(only!) {

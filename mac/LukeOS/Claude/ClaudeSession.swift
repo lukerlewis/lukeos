@@ -165,7 +165,8 @@ final class ClaudeSession {
         isWorking = true
         needsLogin = false
 
-        if SharedConfig.isDemo { demoReply(to: body); return }
+        // `-claudeLive` runs the real command line tool even on demo data (for checking the bridge).
+        if SharedConfig.isDemo, !ProcessInfo.processInfo.arguments.contains("-claudeLive") { demoReply(to: body); return }
         guard ensureProcess() else { return }
         write(["type": "user", "message": ["role": "user", "content": lines.joined(separator: "\n\n")]])
     }
@@ -189,6 +190,12 @@ final class ClaudeSession {
             // It didn't stop on its own: end the process. The next message carries the conversation on.
             if isWorking, mine == generation { stopProcess(); finishTurn(note: "Stopped.") }
         }
+    }
+
+    /// A run that only said "not logged in" has nothing to carry on: the next message starts fresh, signed in.
+    private func forgetSignedOutRun() {
+        stopProcess()
+        sessionId = nil
     }
 
     func stopProcess() {
@@ -371,11 +378,13 @@ final class ClaudeSession {
                 if text.contains("/login") || text.localizedCaseInsensitiveContains("not logged in") || text.contains("Invalid API key") {
                     needsLogin = true
                     finishTurn(note: nil)
+                    forgetSignedOutRun()
                 } else {
                     finishTurn(note: text.isEmpty ? "Something went wrong." : text)
                 }
             } else {
                 finishTurn(note: nil)
+                if needsLogin { forgetSignedOutRun() }
             }
             // Claude may have changed things: every open page fetches again.
             NotificationCenter.default.post(name: .lukeOSRefresh, object: nil)

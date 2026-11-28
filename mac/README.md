@@ -29,7 +29,9 @@ cd mac && xcodegen generate && open LukeOS.xcodeproj
 ```
 
 - `-demo` runs on the bundled sample data with no network (the "LukeOS Demo" scheme).
-- `-demo -shots <folder>` walks every page in light and dark and saves a picture of each.
+- `-demo -shots <folder>` walks every page in light and dark and saves a picture of each. It pictures the window from the window server (so Liquid Glass shows); with the screen locked it draws the window's layers itself instead, without the glass blur. `-shotsOnly <word>` keeps only the pages whose name has that word.
+- `-demo -claudeLive` uses the real `claude` command line tool on the demo data, to check the Claude panel without signing in to LukeOS.
+- `screenshots/` holds the main pages, taken with the tour.
 - `-baseURL http://localhost:3000` points the app at a local server.
 
 Layout: `App/` (window, sidebar, menus), `Stores/` (app state, tasks), `Features/` (one folder per section),
