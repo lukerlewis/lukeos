@@ -101,7 +101,7 @@ struct SectionRoot: View {
         case .music: MusicPage()
         case .notes: NotesPage(folder: nil)
         case .documents: DocumentsPage()
-        case .whiteboard, .archive, .portfolio, .agents: WebPage(route: route)
+        case .whiteboard, .archive, .portfolio, .agents: WebSection(route: route)
         case .health: HealthPage()
         case .x: XFeedPage()
         case .inspiration: InspirationPage()
