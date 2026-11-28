@@ -1,5 +1,6 @@
 import { handleMcp } from "@/core/mcp";
 import { connectionForAccessToken, corsHeaders, json, originOf, preflight } from "@/lib/auth/oauth";
+import { getSession } from "@/lib/auth/session";
 
 /**
  * The Claude connector. Claude sends MCP requests here with its own key;
@@ -7,7 +8,9 @@ import { connectionForAccessToken, corsHeaders, json, originOf, preflight } from
  */
 export async function POST(req: Request) {
   const token = req.headers.get("authorization")?.match(/^Bearer\s+(.+)$/i)?.[1];
-  const connection = token ? await connectionForAccessToken(token) : null;
+  // Claude's own key, or the sign-in of one of Luke's apps (the Mac app runs Claude Code with its own sign-in,
+  // so Claude there has every tool without setting up a connector).
+  const connection = token ? ((await connectionForAccessToken(token)) ?? (await getSession())) : null;
   if (!connection) {
     const metadata = `${originOf(req)}/.well-known/oauth-protected-resource/api/mcp`;
     return json(
