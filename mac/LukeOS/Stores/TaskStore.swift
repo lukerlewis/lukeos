@@ -11,6 +11,14 @@ final class TaskStore {
     var projects: [Project] = []
     var loaded = false
     var error: String?
+    /// Goes up after every saved change, so pages holding their own lists (a project, All tasks) fetch again.
+    var revision = 0
+
+    /// Lets the store look after open tasks a page loaded itself, so ticks and edits there show at once.
+    func adopt(_ list: [LukeTask]) {
+        let known = Set(tasks.map(\.id))
+        tasks.append(contentsOf: list.filter { $0.status != .done && !known.contains($0.id) })
+    }
 
     var today: String { AppModel.shared.today }
 
@@ -97,7 +105,10 @@ final class TaskStore {
     /// Changes fields of a task: shown at once, then saved. `changes` uses the operation's field names.
     func update(_ id: String, _ changes: Input, undoLabel: String? = nil) {
         guard let index = tasks.firstIndex(where: { $0.id == id }) else {
-            Task { await Repo.change("update_task", changes.merging(["id": .string(id)]) { $1 }) }
+            Task {
+                await Repo.change("update_task", changes.merging(["id": .string(id)]) { $1 })
+                revision += 1
+            }
             return
         }
         let before = tasks[index]
@@ -113,6 +124,7 @@ final class TaskStore {
                 tasks[i] = fresh
             }
             if wasDone, before.repeat != nil { await refresh() }
+            revision += 1
             }
         if let undoLabel {
             Toasts.shared.show(undoLabel) { [weak self] in self?.restore(before) }
@@ -191,12 +203,16 @@ final class TaskStore {
            let i = tasks.firstIndex(where: { $0.id == id }) {
             tasks[i] = created
         }
+        revision += 1
         return draft
     }
 
     func delete(_ task: LukeTask) {
         withAnimation(Motion.snappy) { tasks.removeAll { $0.id == task.id } }
-        Task { await Repo.change("delete_task", ["id": .string(task.id)]) }
+        Task {
+            await Repo.change("delete_task", ["id": .string(task.id)])
+            revision += 1
+        }
         Toasts.shared.show("Moved to Trash") { [weak self] in
             Task {
                 await Repo.change("restore_from_trash", ["type": "task", "id": .string(task.id)])
