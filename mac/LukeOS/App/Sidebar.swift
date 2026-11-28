@@ -197,7 +197,7 @@ private struct FooterRow: View {
             .font(.geist(.control, medium: selected))
             .padding(.horizontal, Space.s)
             .frame(height: 30)
-            .background(selected ? Color.primary.opacity(0.1) : hovering ? Color.primary.opacity(0.05) : .clear, in: .rect(cornerRadius: Radius.tile))
+            .background(selected ? Color.primary.opacity(0.08) : hovering ? Color.primary.opacity(0.04) : .clear, in: .rect(cornerRadius: Radius.tile))
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
