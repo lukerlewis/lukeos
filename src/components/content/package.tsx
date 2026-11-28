@@ -228,7 +228,7 @@ function Packaging({
               {pkg.thumbnails.map((t) => {
                 const menu = contextMenu(() => [{ label: "Remove", icon: Trash2, onSelect: () => remove("thumbnails", t.id) }]);
                 return (
-                  <div key={t.id} className="relative" {...menu}>
+                  <div key={t.id} className="group relative" {...menu}>
                     <button
                       type="button"
                       onClick={() => void run(op("update_package", { id: pkg.id, thumbnailId: t.id }))}
@@ -238,7 +238,7 @@ function Packaging({
                     >
                       <Thumb text={t.text} tone={t.tone as Tone} size="sm" />
                     </button>
-                    <LockButton locked={t.locked} onToggle={() => lock("thumbnails", t.id, !t.locked)} className="absolute top-2 right-2 size-6" />
+                    <LockButton locked={t.locked} onToggle={() => lock("thumbnails", t.id, !t.locked)} className={cn("absolute top-1.5 right-1.5 size-6", !t.locked && "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100")} />
                     {t.isNew && <span className="absolute top-2.5 left-2.5 size-2 rounded-full bg-unread ring-2 ring-background" aria-label="New" />}
                   </div>
                 );
