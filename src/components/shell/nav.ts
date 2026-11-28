@@ -1,4 +1,4 @@
-import { Archive, AtSign, Bot, Globe, FileText, HeartPulse, Lightbulb, CheckSquare, Ellipsis, LayoutDashboard, MessagesSquare, Music, NotebookPen, Shapes, Timer } from "lucide-react";
+import { Archive, AtSign, Clapperboard, Bot, Globe, FileText, HeartPulse, Lightbulb, CheckSquare, Ellipsis, LayoutDashboard, MessagesSquare, Music, NotebookPen, Shapes, Timer } from "lucide-react";
 
 export const mainNav = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -6,6 +6,7 @@ export const mainNav = [
   { href: "/listen", label: "Music", icon: Music },
   { href: "/notes", label: "Notes", icon: NotebookPen },
   { href: "/documents", label: "Documents", icon: FileText },
+  { href: "/content", label: "Content", icon: Clapperboard },
   { href: "/whiteboard", label: "Whiteboard", icon: Shapes },
 ] as const;
 
@@ -27,7 +28,7 @@ export const phoneTabs = [
   { href: "/notes", label: "Notes", icon: NotebookPen, also: [] },
   { href: "/focus", label: "Focus", icon: Timer, also: [] },
   { href: "/listen", label: "Music", icon: Music, also: [] },
-  { href: "/projects", label: "More", icon: Ellipsis, also: ["/messages", "/health", "/x", "/search", "/tasks", "/documents", "/whiteboard", "/inspiration", "/archive", "/portfolio", "/agents", "/trash", "/artifacts", "/claude"] },
+  { href: "/projects", label: "More", icon: Ellipsis, also: ["/messages", "/content", "/health", "/x", "/search", "/tasks", "/documents", "/whiteboard", "/inspiration", "/archive", "/portfolio", "/agents", "/trash", "/artifacts", "/claude"] },
 ] as const;
 
 export function isActive(pathname: string, href: string) {

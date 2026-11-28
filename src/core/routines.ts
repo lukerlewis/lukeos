@@ -24,6 +24,7 @@ import { listMentions } from "./mentions";
 import { listMessages } from "./messages";
 import { getTimeZone } from "./settings";
 import { listSkills } from "./skills";
+import { CONTENT_HOW_TO, listAsks } from "./content";
 
 /**
  * Routines are things Luke wants done on a schedule, kept in LukeOS so any
@@ -355,13 +356,13 @@ export const routineOperations = {
   get_inbox: defineOperation({
     name: "get_inbox",
     description:
-      "Everything waiting for an agent right now: Luke's messages waiting for an answer, his open @claude requests, comments waiting for a reply, " +
+      "Everything waiting for an agent right now: Luke's messages waiting for an answer, his open @claude requests, comments waiting for a reply, what he asked Claude for in the Content section, " +
       (CLAUDE_TAGGING_ON ? "routines that are due, and new Inspiration items to tag and describe" : "and routines that are due") +
       ". Call this first when you check in. If nothingToDo is true, stop: there's nothing to do. For each routine, call start_routine_run before doing it (it gives you the instructions), then finish_routine_run.",
     input: z.object({}),
     run: async () => {
       const now = new Date();
-      const [timeZone, checkIns, due, allMentions, comments, waitingMessages, toTag] = await Promise.all([
+      const [timeZone, checkIns, due, allMentions, comments, waitingMessages, toTag, contentAsks] = await Promise.all([
         getTimeZone(),
         getCheckIns(),
         dueRoutines(now),
@@ -370,13 +371,14 @@ export const routineOperations = {
         listMessages({ waiting: true, limit: 50 }),
         // Tagging is paused to save Luke's tokens, so nothing is listed to tag.
         CLAUDE_TAGGING_ON ? untaggedInspiration() : [],
+        listAsks({ open: true }),
       ]);
       const waitingComments = comments.filter((c) => (c.replies.at(-1) ?? c).madeBy.kind === "user");
       // An @claude inside a comment waiting for a reply is already listed with the comment.
       const inWaiting = new Set(waitingComments.flatMap((c) => [c.id, ...c.replies.map((r) => r.id)]));
       const mentions = allMentions.filter((m) => !(m.where.type === "comment" && inWaiting.has(m.where.id)));
       const nothingToDo =
-        due.length === 0 && mentions.length === 0 && waitingComments.length === 0 && waitingMessages.length === 0 && toTag.length === 0;
+        due.length === 0 && mentions.length === 0 && waitingComments.length === 0 && waitingMessages.length === 0 && toTag.length === 0 && contentAsks.length === 0;
       return {
         now: new Intl.DateTimeFormat("en-GB", { timeZone, dateStyle: "full", timeStyle: "short" }).format(now),
         timeZone,
@@ -409,6 +411,12 @@ export const routineOperations = {
           replies: c.replies.map((r) => ({ from: r.madeBy.kind === "user" ? "Luke" : (r.madeBy.name ?? "Claude"), text: r.body })),
           createdAt: c.createdAt,
         })),
+        ...(contentAsks.length && {
+          content: {
+            asks: contentAsks.map((a) => ({ id: a.id, about: a.about, packageId: a.packageId, target: a.target, text: a.text || null, askedAt: a.createdAt })),
+            howTo: CONTENT_HOW_TO,
+          },
+        }),
         ...(toTag.length && {
           inspiration: {
             toTag: toTag.map((i) => ({ id: i.id, kind: i.kind, title: i.title || null })),

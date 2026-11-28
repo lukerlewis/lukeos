@@ -31,6 +31,7 @@ import { rollOverLists } from "./rollover";
 import { getTimeZone, settingsOperations, today } from "./settings";
 import { skillOperations } from "./skills";
 import { contextOperations } from "./context";
+import { contentOperations } from "./content";
 import { taskOperations } from "./tasks";
 import { trashOperations } from "./trash";
 import { whiteboardOperations } from "./whiteboards";
@@ -80,6 +81,7 @@ export const operations = {
   ...dashboardOperations,
   ...projectOperations,
   ...pipelineOperations,
+  ...contentOperations,
   ...documentOperations,
   ...noteOperations,
   ...folderOperations,
