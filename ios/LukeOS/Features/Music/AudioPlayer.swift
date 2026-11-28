@@ -161,10 +161,7 @@ final class AudioPlayer {
             options["AVURLAssetHTTPHeaderFieldsKey"] = ["authorization": "Bearer \(token)"]
         }
         let item = AVPlayerItem(asset: AVURLAsset(url: url, options: options))
-        statusWatch = item.observe(\.status) { item, _ in
-            let bad = item.status == .failed
-            Task { @MainActor in if bad { AudioPlayer.shared.failed() } }
-        }
+        statusWatch = Self.watchStatus(item)
         player.replaceCurrentItem(with: item)
         let total = ep.durationSeconds ?? 0
         let resume = !SharedConfig.isDemo && ep.isPodcast && !(total > 0 && (ep.positionSeconds ?? 0) > total - 10) ? (ep.positionSeconds ?? 0) : 0
@@ -332,8 +329,23 @@ final class AudioPlayer {
         guard let path = ep.artworkUrl else { return }
         Task {
             guard let image = await ImageStore.shared.image(path), current?.id == ep.id else { return }
-            artwork = MPMediaItemArtwork(boundsSize: image.size) { _ in image }
+            artwork = Self.makeArtwork(image)
             updateNowPlaying()
+        }
+    }
+
+    // These callbacks run on background threads (iOS asks for lock-screen artwork on its own queue,
+    // and the player reports loading status wherever it likes), so they're built outside the main
+    // actor. Built inside it, Swift stops the app the moment iOS calls them off the main thread.
+
+    nonisolated private static func makeArtwork(_ image: UIImage) -> MPMediaItemArtwork {
+        MPMediaItemArtwork(boundsSize: image.size) { @Sendable _ in image }
+    }
+
+    nonisolated private static func watchStatus(_ item: AVPlayerItem) -> NSKeyValueObservation {
+        item.observe(\.status) { @Sendable item, _ in
+            let bad = item.status == .failed
+            Task { @MainActor in if bad { AudioPlayer.shared.failed() } }
         }
     }
 }
