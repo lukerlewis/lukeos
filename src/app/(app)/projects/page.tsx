@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archive, AtSign, Globe, HeartPulse, Bot, MessagesSquare, Search, Lightbulb, Shapes, FileText, CheckSquare, ChevronRight, Trash2 } from "lucide-react";
+import { Archive, AtSign, Clapperboard, Globe, HeartPulse, Bot, MessagesSquare, Search, Lightbulb, Shapes, FileText, CheckSquare, ChevronRight, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { NewProjectButton } from "@/components/projects/project-dialog";
 import { EmptyState, Page } from "@/components/shell/page";
@@ -36,6 +36,11 @@ export default async function ProjectsPage() {
               <span className="sr-only"> unread</span>
             </span>
           )}
+          <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
+        </Link>
+        <Link href="/content" className="press-tint flex min-h-14 items-center gap-3 border-t px-4 py-3">
+          <Clapperboard className="size-[18px] text-muted-foreground" aria-hidden />
+          <span className="grow text-control font-medium">Content</span>
           <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
         </Link>
         <Link href="/health" className="press-tint flex min-h-14 items-center gap-3 border-t px-4 py-3">

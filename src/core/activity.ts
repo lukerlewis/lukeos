@@ -599,6 +599,25 @@ export function describe(tool: string, input: Record<string, unknown>, result: u
       return { summary: input.following ? "Followed someone on X" : "Unfollowed someone on X" };
     case "mark_x_follow_failed":
       return { summary: "Couldn't follow or unfollow someone on X" };
+    case "get_content_turned_down":
+    case "mark_package_seen":
+      return null;
+    case "create_package":
+      return { summary: `${(r as { stage?: string }).stage === "idea" ? "Suggested the content idea" : "Added the content package"} ${quote((r as { title?: string }).title)}` };
+    case "update_package":
+    case "add_package_ideas":
+    case "update_package_idea":
+    case "delete_package_idea":
+    case "save_draft":
+    case "delete_draft":
+    case "update_format":
+      return { summary: `Worked on the content package ${quote((r as { title?: string }).title)}` };
+    case "answer_content_ask":
+      return { summary: `Did a Content ask: ${(r as { reply?: string }).reply ?? ""}`.slice(0, 200) };
+    case "save_radar_stories": {
+      const n = (r as { added?: number }).added ?? 0;
+      return n ? { summary: `Added ${n} ${n === 1 ? "story" : "stories"} to Radar` } : null;
+    }
     case "send_test_notification":
       return { summary: "Sent a test notification" };
     case "update_whiteboard_settings":

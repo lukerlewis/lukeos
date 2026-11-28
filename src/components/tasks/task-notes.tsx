@@ -22,10 +22,14 @@ export function TaskNotes({
   value,
   onChange,
   className,
+  placeholder = "Add notes…",
+  label = "Notes",
 }: {
   value: string;
   onChange: (markdown: string) => void;
   className?: string;
+  placeholder?: string;
+  label?: string;
 }) {
   const [uploading, setUploading] = useState(0);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -60,7 +64,7 @@ export function TaskNotes({
       TaskList,
       TaskItem.configure({ nested: true }),
       ResizableImage,
-      Placeholder.configure({ placeholder: "Add notes…" }),
+      Placeholder.configure({ placeholder }),
       Markdown,
       OpenLinks,
       ClaudeTag,
@@ -68,7 +72,7 @@ export function TaskNotes({
     content: keepLineBreaks(value),
     contentType: "markdown",
     editorProps: {
-      attributes: { class: "note-body", "aria-label": "Notes" },
+      attributes: { class: "note-body", "aria-label": label },
       handlePaste: (_view, event) => {
         const files = imageFiles(event.clipboardData?.files);
         if (!files.length || !editorRef.current) return false;

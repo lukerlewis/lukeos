@@ -995,3 +995,111 @@ export const xActions = pgTable(
   },
   (t) => [uniqueIndex("x_actions_post_kind_idx").on(t.postId, t.kind)],
 );
+
+/** A thumbnail idea for a content package: the words on it and how dark it is. */
+export type PackageThumbnail = { id: string; text: string; tone: "dark" | "mid" | "light"; locked: boolean; by: "user" | "agent"; addedAt: string };
+/** A title idea for a content package. */
+export type PackageTitle = { id: string; text: string; locked: boolean; by: "user" | "agent"; addedAt: string };
+/** An outline for a content package: its angle, one line pitch, the beats in order and the formats it suits. */
+export type PackageOutline = {
+  id: string;
+  angle: string;
+  pitch: string;
+  beats: string[];
+  fits: string[];
+  locked: boolean;
+  by: "user" | "agent";
+  addedAt: string;
+};
+/** A draft written from one of the package's outlines (or from nothing), in Markdown. */
+export type PackageDraft = { id: string; outlineId: string | null; name: string; body: string; by: "user" | "agent"; updatedAt: string };
+/** One format of the package (an X thread, a LinkedIn post...), made from the draft. */
+export type PackageFormat = { text: string; status: "draft" | "ready"; postOn: string | null; by: "user" | "agent"; updatedAt: string };
+
+/**
+ * A content package: one idea Luke is making into posts and videos, in the
+ * Content section. It holds its packaging (thumbnails, titles, outlines, each
+ * of which he can lock so it stays), its drafts and its formats. It replaced
+ * the old Content project pipeline (its cards were copied in, 2026-11-28).
+ */
+export const contentPackages = pgTable(
+  "content_packages",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    title: text("title").notNull(),
+    notes: text("notes"),
+    /** "idea" (a fresh idea waiting for Luke to save or turn down), "saved" (in his Packages), "ready" or "posted". */
+    stage: text("stage").notNull().default("saved"),
+    /** Where the idea came from, e.g. "From Radar", "From Luke's notes". */
+    source: text("source"),
+    /** Why it's worth making, in a line. */
+    why: text("why"),
+    thumbnails: jsonb("thumbnails").$type<PackageThumbnail[]>().notNull().default([]),
+    thumbnailPick: text("thumbnail_pick"),
+    titles: jsonb("titles").$type<PackageTitle[]>().notNull().default([]),
+    outlines: jsonb("outlines").$type<PackageOutline[]>().notNull().default([]),
+    drafts: jsonb("drafts").$type<PackageDraft[]>().notNull().default([]),
+    formats: jsonb("formats").$type<Record<string, PackageFormat>>().notNull().default({}),
+    /** The formats shown on its Formats step. */
+    shownFormats: jsonb("shown_formats").$type<string[]>().notNull().default(["x_thread", "linkedin", "short"]),
+    /** When Luke last opened it, so what Claude added since shows as New. */
+    seenAt: timestamp("seen_at", { withTimezone: true }),
+    /** Set when Luke turns down a fresh idea: hidden, but kept so Claude never suggests it again. */
+    rejectedAt: timestamp("rejected_at", { withTimezone: true }),
+    rejectReason: text("reject_reason"),
+    /** The old Content pipeline card it was copied from. */
+    fromCardId: uuid("from_card_id"),
+    ...madeBy,
+  },
+  (t) => [index("content_packages_stage_idx").on(t.stage)],
+);
+
+/**
+ * Something Luke asked Claude to do in the Content section (more titles, write a
+ * draft, change a format...). LukeOS has no AI of its own: it waits here until
+ * Claude checks in (get_inbox), does it, and answers it.
+ */
+export const contentRequests = pgTable(
+  "content_requests",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    packageId: uuid("package_id").references(() => contentPackages.id, { onDelete: "cascade" }),
+    /** "ideas", "package", "thumbnails", "titles", "outlines", "draft", "format" or "radar". */
+    about: text("about").notNull(),
+    /** Which draft or format it's about (a draft id, or a format key like "x_thread"). */
+    target: text("target"),
+    /** What Luke asked, in his words. Empty for a plain "more, please". */
+    text: text("text").notNull().default(""),
+    status: text("status").notNull().default("open"), // "open" | "done"
+    reply: text("reply"),
+    doneAt: timestamp("done_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("content_requests_status_idx").on(t.status), index("content_requests_package_idx").on(t.packageId)],
+);
+
+/** A timely story on the Content section's Radar, found and written up by Claude. */
+export const radarStories = pgTable(
+  "radar_stories",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    category: text("category").notNull().default(""),
+    headline: text("headline").notNull(),
+    /** What happened, in a few short paragraphs (blank lines between). */
+    summary: text("summary").notNull().default(""),
+    /** Why it matters to Luke's audience. */
+    why: text("why").notNull().default(""),
+    links: jsonb("links").$type<{ title: string; url: string; site?: string }[]>().notNull().default([]),
+    /** When the story broke. */
+    storyAt: timestamp("story_at", { withTimezone: true }).notNull().defaultNow(),
+    /** Luke said "Not for me". */
+    dismissedAt: timestamp("dismissed_at", { withTimezone: true }),
+    /** The package Luke made from it. */
+    packageId: uuid("package_id").references(() => contentPackages.id, { onDelete: "set null" }),
+    createdByKind: madeBy.createdByKind,
+    createdByName: madeBy.createdByName,
+    createdByRoutine: madeBy.createdByRoutine,
+    createdAt: madeBy.createdAt,
+  },
+  (t) => [uniqueIndex("radar_stories_headline_idx").on(sql`lower(${t.headline})`), index("radar_stories_at_idx").on(t.storyAt)],
+);

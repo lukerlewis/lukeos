@@ -41,6 +41,8 @@ targets:
         group: Shared
       - path: ../ios/Shared/Models/TaskModels.swift
         group: Shared
+      - path: ../ios/Shared/Models/ContentModels.swift
+        group: Shared
       - path: ../ios/LukeOS/Core/Repo.swift
         group: Shared
       - path: ../ios/LukeOS/Features/Notes/NotesModels.swift

@@ -1,0 +1,244 @@
+{
+ "id": "a03841a3-f51f-4fe5-9636-6ab81e7c31ae",
+ "title": "I gave Claude every button in my app",
+ "stage": "saved",
+ "source": "From Luke's work",
+ "why": "His strongest proof, and very visual.",
+ "progress": {
+  "packaging": true,
+  "draft": true,
+  "formats": true,
+  "next": "Mark ready"
+ },
+ "madeBy": {
+  "kind": "user",
+  "name": null,
+  "routine": null
+ },
+ "createdAt": "2026-11-28T20:46:14.032Z",
+ "updatedAt": "2026-11-28T20:51:35.385Z",
+ "notes": "~90 actions in LukeOS are also tools Claude can use.",
+ "thumbnailId": "e1227417dc",
+ "thumbnails": [
+  {
+   "by": "agent",
+   "id": "e1227417dc",
+   "text": "90 buttons.\nOne agent.",
+   "tone": "dark",
+   "locked": true,
+   "addedAt": "2026-11-28T20:51:35.275Z",
+   "isNew": false
+  },
+  {
+   "by": "agent",
+   "id": "89e4b654c2",
+   "text": "Claude\nclicks\neverything",
+   "tone": "light",
+   "locked": false,
+   "addedAt": "2026-11-28T20:51:35.275Z",
+   "isNew": false
+  },
+  {
+   "by": "agent",
+   "id": "a0135e60a8",
+   "text": "GUI = API",
+   "tone": "mid",
+   "locked": false,
+   "addedAt": "2026-11-28T20:51:35.275Z",
+   "isNew": false
+  },
+  {
+   "by": "agent",
+   "id": "85871d70f3",
+   "text": "I gave it\nthe keys",
+   "tone": "dark",
+   "locked": false,
+   "addedAt": "2026-11-28T20:51:35.275Z",
+   "isNew": false
+  }
+ ],
+ "titles": [
+  {
+   "by": "agent",
+   "id": "ec3cd852ca",
+   "text": "I gave Claude every button in my app",
+   "locked": false,
+   "addedAt": "2026-11-28T20:51:35.275Z",
+   "isNew": false
+  },
+  {
+   "by": "agent",
+   "id": "9b8e3a5162",
+   "text": "What happens when every button is also an AI tool",
+   "locked": true,
+   "addedAt": "2026-11-28T20:51:35.275Z",
+   "isNew": false
+  },
+  {
+   "by": "agent",
+   "id": "fd87e9960a",
+   "text": "Designing an app for two users: me and Claude",
+   "locked": false,
+   "addedAt": "2026-11-28T20:51:35.275Z",
+   "isNew": false
+  },
+  {
+   "by": "agent",
+   "id": "cdecef105d",
+   "text": "My app has no AI inside. Claude uses it anyway.",
+   "locked": false,
+   "addedAt": "2026-11-28T20:51:35.275Z",
+   "isNew": false
+  }
+ ],
+ "outlines": [
+  {
+   "by": "agent",
+   "id": "b88c9aad23",
+   "fits": [
+    "YouTube",
+    "LinkedIn",
+    "Substack"
+   ],
+   "angle": "Case study",
+   "beats": [
+    "Hook: Claude moved my tasks while I watched",
+    "The trick: every button is one operation",
+    "What Claude does with it every hour",
+    "What I'd tell another designer"
+   ],
+   "pitch": "How one typed list became both the app and Claude's tools",
+   "locked": true,
+   "addedAt": "2026-11-28T20:51:35.275Z",
+   "isNew": false
+  },
+  {
+   "by": "agent",
+   "id": "d9ac68387b",
+   "fits": [
+    "X thread",
+    "LinkedIn",
+    "Short"
+   ],
+   "angle": "Lessons",
+   "beats": [
+    "Agents read descriptions, not pixels",
+    "Undo matters more when someone else clicks",
+    "Name things the way you talk",
+    "Keep a log of what it did",
+    "Let it ask you, not guess"
+   ],
+   "pitch": "5 things I learned designing for an agent",
+   "locked": false,
+   "addedAt": "2026-11-28T20:51:35.275Z",
+   "isNew": false
+  },
+  {
+   "by": "agent",
+   "id": "3fabfd5aaa",
+   "fits": [
+    "Short",
+    "X thread"
+   ],
+   "angle": "Myth vs reality",
+   "beats": [
+    "The myth: bolt a chat box on",
+    "What I did instead",
+    "Where it falls short",
+    "When you really need it inside"
+   ],
+   "pitch": "“You need AI inside your app”",
+   "locked": false,
+   "addedAt": "2026-11-28T20:51:35.275Z",
+   "isNew": false
+  }
+ ],
+ "drafts": [
+  {
+   "by": "user",
+   "id": "c5cf826e1a",
+   "body": "## Hook: Claude moved my tasks while I watched\n\nI was sitting at my desk when my task list started changing on its own. Claude was tidying my week, using the same buttons I use.\n\n## The trick: every button is one operation\n\nEvery action in my app is written once, in one list. The screens call it, and so does Claude. Add a button, and Claude can press it too.\n\n## What Claude does with it every hour\n\nEach hour Claude checks in, reads what's waiting, and gets on with it: replies, ideas, tidying.\n\n## What I'd tell another designer\n\nDesign the actions first. The screens come after.\n",
+   "name": "Case study",
+   "outlineId": "b88c9aad23",
+   "updatedAt": "2026-11-28T20:51:35.349Z",
+   "isNew": false
+  }
+ ],
+ "formats": [
+  {
+   "key": "x_thread",
+   "name": "X thread",
+   "shown": true,
+   "text": "1/ I gave Claude every button in my app. Here's what happened:\n\n2/ I was at my desk when my task list started changing on its own.\n\n3/ Every action in my app is written once. The screens use it, and so does Claude.\n\n4/ Each hour it checks in and gets on with what's waiting.\n\n5/ Design the actions first. The screens come after.",
+   "status": "draft",
+   "postOn": null,
+   "by": "user",
+   "updatedAt": "2026-11-28T20:51:35.368Z"
+  },
+  {
+   "key": "linkedin",
+   "name": "LinkedIn post",
+   "shown": true,
+   "text": "I gave Claude every button in my app.\n\nEvery action is written once, in one list. The screens call it, and so does Claude.\n\nThe result: an assistant that works the way I do, without a chat box bolted on.\n\nDesign the actions first. The screens come after.",
+   "status": "draft",
+   "postOn": null,
+   "by": "user",
+   "updatedAt": "2026-11-28T20:51:35.385Z"
+  },
+  {
+   "key": "short",
+   "name": "Short video",
+   "shown": true,
+   "text": "",
+   "status": "draft",
+   "postOn": null,
+   "by": null,
+   "updatedAt": null
+  },
+  {
+   "key": "youtube",
+   "name": "YouTube video",
+   "shown": false,
+   "text": "",
+   "status": "draft",
+   "postOn": null,
+   "by": null,
+   "updatedAt": null
+  },
+  {
+   "key": "substack",
+   "name": "Substack",
+   "shown": false,
+   "text": "",
+   "status": "draft",
+   "postOn": null,
+   "by": null,
+   "updatedAt": null
+  }
+ ],
+ "asks": [
+  {
+   "id": "b196cebd-1cc5-45a2-a150-8c618a58d000",
+   "packageId": "a03841a3-f51f-4fe5-9636-6ab81e7c31ae",
+   "about": "titles",
+   "target": null,
+   "text": "more curiosity, fewer colons",
+   "status": "open",
+   "reply": null,
+   "createdAt": "2026-11-28T20:51:35.422Z",
+   "doneAt": null
+  },
+  {
+   "id": "e8fcfb91-1df7-4ce2-9ed7-545883a97ded",
+   "packageId": "a03841a3-f51f-4fe5-9636-6ab81e7c31ae",
+   "about": "format",
+   "target": "short",
+   "text": "Write it from the draft",
+   "status": "open",
+   "reply": "Wrote the Short as a 45 second script from the draft.",
+   "createdAt": "2026-11-28T20:51:35.401Z",
+   "doneAt": "2026-11-28T20:51:42.212Z"
+  }
+ ],
+ "seenAt": "2026-11-28T20:52:17.363Z"
+}
