@@ -199,6 +199,8 @@ struct MarkdownView: View {
                         }
                     }
                 }
+                // Rows are as tall as their text (on the Mac a sideways scroll view would otherwise stretch them).
+                .fixedSize(horizontal: false, vertical: true)
                 .clipShape(.rect(cornerRadius: Radius.control))
                 .overlay(RoundedRectangle(cornerRadius: Radius.control).strokeBorder(Color.stroke, lineWidth: 1))
             }

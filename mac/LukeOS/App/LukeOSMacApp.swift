@@ -69,6 +69,7 @@ extension View {
 /// The menu bar: everything the window can do, with keyboard shortcuts.
 struct LukeCommands: Commands {
     @Environment(\.openSettings) private var openSettings
+    @Environment(\.openWindow) private var openWindow
 
     var body: some Commands {
         let app = AppModel.shared
@@ -161,6 +162,11 @@ struct LukeCommands: Commands {
             Divider()
             Button("Chat") { app.claudeOpen = true; claude.mode = .chat }
             Button("Terminal") { app.claudeOpen = true; claude.mode = .terminal }
+        }
+
+        // The app keeps running with its window closed (music, timers), so there's a way back to it.
+        CommandGroup(before: .windowArrangement) {
+            Button("Main Window") { openWindow(id: "main") }.keyboardShortcut("0")
         }
 
         CommandGroup(replacing: .help) {

@@ -137,10 +137,14 @@ struct FocusControls: View {
 
     private func side(_ b: (symbol: String, help: String, action: (() -> Void)?)) -> some View {
         Button { b.action?() } label: {
-            Image(systemName: b.symbol).font(.icon(.bar)).foregroundStyle(Color.ink).frame(width: 32, height: 32)
+            Image(systemName: b.symbol)
+                .font(.icon(.bar))
+                .foregroundStyle(b.action == nil ? Color.disabled : Color.ink)
+                .frame(width: 40, height: 40)
+                .glassEffect(.regular.interactive(), in: .circle)
+                .contentShape(.circle)
         }
-        .buttonStyle(.glass)
-        .buttonBorderShape(.circle)
+        .buttonStyle(.plain)
         .disabled(b.action == nil)
         .help(b.help)
     }

@@ -607,7 +607,7 @@ struct InspirationItemPage: View {
                     .lineSpacing(4)
                     .scrollContentBackground(.hidden)
                     .padding(Space.s)
-                    .frame(minHeight: 96)
+                    .frame(height: 120)
                     .background(Color.card, in: .rect(cornerRadius: Radius.field))
                     .overlay(RoundedRectangle(cornerRadius: Radius.field).strokeBorder(Color.stroke, lineWidth: 1))
                     .onChange(of: note) { _, _ in

@@ -40,6 +40,20 @@ enum ShotTour {
         }
         NSApp.activate(ignoringOtherApps: true)
         await wait(1.5)
+        if ProcessInfo.processInfo.arguments.contains("-shotsDebug") {
+            for w in NSApp.windows {
+                print("window", w.windowNumber, w.identifier?.rawValue ?? "-", type(of: w), w.frame, "visible", w.isVisible, "screen", w.screen?.frame ?? .zero)
+            }
+            print("screens", NSScreen.screens.map(\.frame))
+        }
+        // `-demo -shots <folder>` makes AppKit read the folder as a file to open, which skips the first window: open it with Window › Main Window.
+        for _ in 0..<12 where NSApp.windows.first(where: { $0.identifier?.rawValue.contains("main") == true }) == nil {
+            let menus = NSApp.mainMenu?.items.compactMap(\.submenu) ?? []
+            if let item = menus.flatMap(\.items).first(where: { $0.title == "Main Window" && $0.action != nil && !$0.hasSubmenu }), let action = item.action {
+                NSApp.sendAction(action, to: item.target, from: item)
+            }
+            await wait(0.8)
+        }
         if let w = mainWindow {
             let screen = w.screen?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
             let size = NSSize(width: min(1440, screen.width), height: min(900, screen.height))
@@ -168,7 +182,7 @@ enum ShotTour {
     // MARK: Taking the picture
 
     @MainActor private static func capture(_ name: String, window: NSWindow? = nil) {
-        guard let folder, let window = window ?? mainWindow else { return }
+        guard let folder, let window = window ?? mainWindow else { print("shot \(name): no window"); return }
         count += 1
         let file = folder.appending(path: String(format: "%02d-%@.png", count, name))
         // Sheets and popovers are windows of their own: draw them over the main one.
@@ -194,15 +208,65 @@ enum ShotTour {
             return
         }
         // No picture from the window server: let the window draw itself.
-        guard let view = window.contentView?.superview ?? window.contentView,
-              let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return }
-        view.cacheDisplay(in: view.bounds, to: rep)
-        method = "NSView.cacheDisplay (no glass blur)"
+        guard let rep = drawn(window) else { print("shot \(name): couldn't draw"); return }
+        method = "the window draws itself (CALayer.render); used when the screen is locked"
+        if !onTop.isEmpty, let base = rep.cgImage,
+           let ctx = CGContext(data: nil, width: base.width, height: base.height, bitsPerComponent: 8, bytesPerRow: 0,
+                               space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) {
+            let scale = CGFloat(base.width) / max(window.frame.width, 1)
+            ctx.draw(base, in: CGRect(x: 0, y: 0, width: base.width, height: base.height))
+            // A sheet dims what's behind it.
+            ctx.setFillColor(CGColor(gray: 0, alpha: 0.18))
+            ctx.fill(CGRect(x: 0, y: 0, width: base.width, height: base.height))
+            for w in onTop {
+                guard let top = drawn(w)?.cgImage else { continue }
+                ctx.draw(top, in: CGRect(x: (w.frame.minX - window.frame.minX) * scale, y: (w.frame.minY - window.frame.minY) * scale,
+                                         width: CGFloat(top.width), height: CGFloat(top.height)))
+            }
+            if let image = ctx.makeImage() { write(NSBitmapImageRep(cgImage: image), to: file); return }
+        }
         write(rep, to: file)
+    }
+
+    /// The window drawing itself: its layer tree rendered into a bitmap at 2x (`-shotsCache` uses NSView.cacheDisplay instead).
+    @MainActor private static func drawn(_ window: NSWindow) -> NSBitmapImageRep? {
+        guard let view = window.contentView?.superview ?? window.contentView else { return nil }
+        if !ProcessInfo.processInfo.arguments.contains("-shotsCache"), let layer = view.layer {
+            let scale: CGFloat = 2
+            let w = Int(view.bounds.width * scale), h = Int(view.bounds.height * scale)
+            if w > 0, h > 0, let ctx = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0,
+                                                 space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) {
+                ctx.scaleBy(x: scale, y: scale)
+                if layer.isGeometryFlipped || view.isFlipped {
+                    ctx.translateBy(x: 0, y: view.bounds.height)
+                    ctx.scaleBy(x: 1, y: -1)
+                }
+                layer.render(in: ctx)
+                if let image = ctx.makeImage() { return NSBitmapImageRep(cgImage: image) }
+            }
+        }
+        guard let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return nil }
+        view.cacheDisplay(in: view.bounds, to: rep)
+        return rep
     }
 
     private static func write(_ rep: NSBitmapImageRep, to file: URL) {
         try? rep.representation(using: .png, properties: [:])?.write(to: file)
+    }
+
+    /// One flat colour all over: what the window server hands back while the screen is locked or recording isn't allowed.
+    private static func isBlank(_ image: CGImage) -> Bool {
+        let n = 24
+        guard let ctx = CGContext(data: nil, width: n, height: n, bitsPerComponent: 8, bytesPerRow: n * 4,
+                                  space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+        ctx.interpolationQuality = .none
+        ctx.draw(image, in: CGRect(x: 0, y: 0, width: n, height: n))
+        guard let data = ctx.data else { return false }
+        let px = data.bindMemory(to: UInt32.self, capacity: n * n)
+        let first = px[n + 1]
+        var same = 0
+        for i in 0..<(n * n) where px[i] == first { same += 1 }
+        return same > n * n * 97 / 100
     }
 
     private typealias WindowImage = @convention(c) (CGRect, UInt32, UInt32, UInt32) -> Unmanaged<CGImage>?
@@ -214,7 +278,7 @@ enum ShotTour {
         let fn = unsafeBitCast(symbol, to: WindowImage.self)
         // .optionIncludingWindow = 1 << 3; .boundsIgnoreFraming = 1 << 0, .bestResolution = 1 << 3.
         guard let image = fn(.null, 1 << 3, UInt32(window.windowNumber), (1 << 0) | (1 << 3))?.takeRetainedValue(),
-              image.width > 8, image.height > 8 else { return nil }
+              image.width > 8, image.height > 8, !isBlank(image) else { return nil }
         return image
     }
 }

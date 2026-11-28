@@ -89,7 +89,7 @@ enum HealthMath {
         if secs < 3600 { return "Updated \(Int(secs / 60)) min ago" }
         if secs < 12 * 3600 { return "Updated \(Int(secs / 3600)) hr ago" }
         let then = Day.today(in: timeZone, now: d)
-        let today = today ?? Day.today(in: timeZone, now: now)
+        let today = Day.today(in: timeZone, now: now)
         if then == today { return "Updated \(Int(secs / 3600)) hr ago" }
         if Day.add(today, days: -1) == then { return "Updated yesterday" }
         return "Updated \(Day.friendly(then, today: today))"
@@ -723,7 +723,7 @@ struct HealthDayPage: View {
             }
             .chartYAxis {
                 AxisMarks(position: .leading) { v in
-                    AxisValueLabel { if let s = v.as(String.self) { Text(s).font(.geist(.tag)).foregroundStyle(Color.mutedText) } }
+                    AxisValueLabel(centered: true) { if let s = v.as(String.self) { Text(s).font(.geist(.tag)).foregroundStyle(Color.mutedText) } }
                 }
             }
             .frame(height: CGFloat(rows.count) * 34 + 28)
@@ -749,7 +749,7 @@ struct HealthDayPage: View {
                 }
             }
             Chart(Array(hours.enumerated()), id: \.offset) { h in
-                BarMark(x: .value("Hour", h.offset), y: .value("Steps", h.element ?? 0), width: .ratio(0.7))
+                BarMark(x: .value("Hour", h.offset), y: .value("Steps", h.element ?? 0), width: .fixed(16))
                     .foregroundStyle(h.offset == best ? Color.ink : Color.strokeStrong)
                     .clipShape(.rect(cornerRadius: 3))
             }

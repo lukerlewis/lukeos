@@ -15,6 +15,8 @@ struct DashboardPage: View {
     }
     private var todays: [LukeTask] { areaTasks.filter { $0.bucket == .today } }
 
+    @State private var wide = true
+
     var body: some View {
         @Bindable var app = app
         PageScroll(width: board ? 1400 : Size.pageWidth + 140) {
@@ -36,7 +38,9 @@ struct DashboardPage: View {
             } else if board {
                 BoardView(tasks: areaTasks, newTask: ["area": .string(app.area.rawValue)])
             } else {
-                HStack(alignment: .top, spacing: Space.xxl) {
+                // Side by side when there's room; with Claude open or a narrow window the scratch pad goes under the tasks.
+                let layout = wide ? AnyLayout(HStackLayout(alignment: .top, spacing: Space.xxl)) : AnyLayout(VStackLayout(alignment: .leading, spacing: Space.xxl))
+                layout {
                     VStack(spacing: Space.xxl) {
                         if app.area == .life {
                             ForEach(TimeOfDay.allCases, id: \.self) { time in
@@ -57,11 +61,12 @@ struct DashboardPage: View {
                     .frame(maxWidth: .infinity)
                     if let pad = home.data?.scratchPad {
                         ScratchPadCard(noteId: pad.id, initial: pad.content)
-                            .frame(width: 320)
+                            .frame(width: wide ? 320 : nil)
                     }
                 }
             }
         }
+        .onGeometryChange(for: Bool.self) { $0.size.width >= 940 } action: { wide = $0 }
         .navigationTitle("Dashboard")
         .toolbar {
             ToolbarItem(placement: .principal) {
