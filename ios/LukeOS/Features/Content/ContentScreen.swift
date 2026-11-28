@@ -144,7 +144,7 @@ struct ContentScreen: View {
                             Text(Stamp.relative(s.storyAt)).textStyle(.meta, color: .mutedText)
                         }
                         Text(s.headline).textStyle(.control, medium: true, color: .ink).multilineTextAlignment(.leading)
-                        if s.packageId != nil { Tag(text: "Packaged") }
+                        if s.packageId != nil { Tag("Packaged") }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }

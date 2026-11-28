@@ -215,7 +215,7 @@ struct PackageScreen: View {
                         }
                     }
                     if !o.fits.isEmpty {
-                        HStack(spacing: Space.xs) { ForEach(o.fits, id: \.self) { Tag(text: $0) } }
+                        HStack(spacing: Space.xs) { ForEach(o.fits, id: \.self) { Tag($0) } }
                     }
                     let existing = p.drafts.first { $0.outlineId == o.id }
                     Button {
@@ -347,7 +347,7 @@ struct PackageScreen: View {
                             Text(f.name).textStyle(.control, medium: true, color: .ink)
                             Spacer()
                             if let day = f.postOn { Text(Day.short(day)).textStyle(.meta, color: .mutedText) }
-                            Tag(text: f.status == "ready" ? "Ready" : f.text.isEmpty ? "Empty" : "Draft")
+                            Tag(f.status == "ready" ? "Ready" : f.text.isEmpty ? "Empty" : "Draft")
                         }
                         if p.waiting(["format"], target: f.key) {
                             WaitingLine(text: "Claude's on it")
@@ -553,7 +553,7 @@ struct FormatSheet: View {
         NavigationStack {
             List {
                 Section {
-                    Picker("Status", selection: Binding(get: { status }, set: { status = $0; Task { await send(["status": .string($0)]) } })) {
+                    Picker("Status", selection: Binding(get: { status }, set: { v in status = v; Task { await send(["status": .string(v)]) } })) {
                         Text("Draft").tag("draft")
                         Text("Ready").tag("ready")
                     }
